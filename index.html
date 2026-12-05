@@ -30,7 +30,7 @@ button{cursor:pointer}
 .cover{position:relative;background:var(--blue);color:#fff;overflow:hidden;
   padding:calc(env(safe-area-inset-top,0px) + 28px) 22px 22px;aspect-ratio:1/1;min-height:360px;max-height:100svh;
   display:flex;flex-direction:column;justify-content:space-between}
-.cover h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(76px,25vw,190px);line-height:.8;letter-spacing:-.045em;text-transform:uppercase;
+.cover h1{margin:0;font-weight:900;font-stretch:125%;font-size:min(calc((100vw - 40px) / 5.25),150px);line-height:.8;letter-spacing:-.045em;text-transform:uppercase;
   margin-left:-.05em;white-space:nowrap}
 .cover h1 span{display:block}
 .cover h1 span+span{margin-left:.32em}
@@ -137,7 +137,7 @@ dialog.sheet[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:900px){
   body{display:grid;grid-template-columns:minmax(380px,44vw) 1fr}
   .cover{position:sticky;top:0;height:100vh;max-height:none;aspect-ratio:auto}
-  .cover h1{font-size:clamp(90px,9.4vw,170px)}
+  .cover h1{font-size:calc((44vw - 44px) / 5.25)}
   .spark{width:52%;max-width:420px;top:auto;bottom:16%;right:10%}
   .wrap{padding:24px 48px 140px;max-width:720px}
   .np{left:auto;right:24px;width:380px}
