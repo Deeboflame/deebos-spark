@@ -10,89 +10,189 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deebos Spark">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#23262b">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<meta name="theme-color" content="#2b24e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#23262b;--face:#2c3036;--rubber:#3a3e46;--rubber-t:#d2d6dd;--lcd:#0d1012;--ink:#eceef1;--mut:#a7adb7;--line:#454a53;--spark:#ff6a1a;--lt:#101214;
---l1:#6aa6ff;--l2:#2dd4bf;--l3:#ffb52e;--l4:#ff7a45;--l5:#4ade80;
---g1:rgba(106,166,255,.45);--g2:rgba(45,212,191,.45);--g3:rgba(255,181,46,.45);--g4:rgba(255,122,69,.45);--g5:rgba(74,222,128,.45)}
+:root{
+  --blue:#2b24e8;--blue-deep:#1c17b0;--flame:#ff5b22;--paper:#f2f1f7;--ink:#17143d;--mute:#5d5a82;--rule:#d8d6e6;--card:#fff;
+  --f:"Archivo",system-ui,-apple-system,sans-serif;
+}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px calc(env(safe-area-inset-bottom,0px) + 56px)}
-h1,h2,h3,.pad b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.01em}
-.hero{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.hero svg{width:60px;height:60px;flex:none}
-h1{font-size:clamp(40px,11vw,58px);line-height:.95;margin:0}
-.hero p{margin:4px 0 0}
-h2{font-size:30px;line-height:1.1;margin:44px 0 12px}
-p{margin:0 0 10px;max-width:60ch}
-.mut{color:var(--mut)}
-.bar{position:relative;height:10px;background:#16181b;border-radius:3px;overflow:hidden;margin:14px 0 6px}
-.bar i{display:block;height:100%;width:0;background:var(--l5);box-shadow:0 0 10px var(--g5)}
-.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(4% - 2px),var(--bg) calc(4% - 2px) 4%)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:12px 0 14px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px;background:var(--face);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 0 rgba(0,0,0,.35)}
-.pad{position:relative;appearance:none;border:0;border-radius:10px;aspect-ratio:1;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font:inherit;min-width:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1)}
-.pad:active{transform:translateY(1px)}
-.pad b{font-size:clamp(26px,7.5vw,36px);line-height:1}
-.pad span{font-size:clamp(10px,2.7vw,12px);line-height:1.1;font-weight:600}
-.pad em{font-style:normal;font-size:clamp(9px,2.4vw,11px);opacity:.8}
-.pad.sel{outline:3px solid var(--ink);outline-offset:2px}
-.pad.now::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid var(--spark);pointer-events:none;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.pad.now::after{animation:none}}
-.s0{background:var(--rubber);color:var(--rubber-t)}
-.s1{background:var(--l1);color:var(--lt)}.s2{background:var(--l2);color:var(--lt)}.s3{background:var(--l3);color:var(--lt)}.s4{background:var(--l4);color:var(--lt)}.s5{background:var(--l5);color:var(--lt)}
-.pad.s1{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 16px var(--g1)}
-.pad.s2{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 16px var(--g2)}
-.pad.s3{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 16px var(--g3)}
-.pad.s4{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 16px var(--g4)}
-.pad.s5{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 16px var(--g5)}
-.panel{background:var(--lcd);border:1px solid #14171a;border-radius:14px;padding:18px 18px 16px;margin-top:16px;box-shadow:inset 0 2px 14px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.05)}
-.panel h3{font-size:32px;line-height:1.05;margin:0 0 6px}
-dl{margin:14px 0 6px}dt{font-weight:700;color:var(--l3);margin-top:14px;font-size:15px}dd{margin:3px 0 0}
-.sts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
-.st{appearance:none;border:0;border-radius:8px;padding:8px 11px;font:600 14px system-ui,sans-serif;cursor:pointer;opacity:.5;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.st[aria-pressed="true"]{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
-.btn{appearance:none;border:1px solid var(--line);background:var(--face);color:var(--ink);border-radius:8px;padding:10px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
-.btn:active{transform:translateY(1px)}
-#bCopy{background:var(--spark);border-color:var(--spark);color:#1a0d05}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-ul.pj{list-style:none;padding:0;margin:0}
-ul.pj li{padding:12px 0;border-bottom:1px solid var(--line)}
-ul.pj label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-ul.pj input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--spark)}
-input[type=search],textarea{width:100%;background:var(--face);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:16px/1.4 system-ui,sans-serif}
-input[type=search]{padding:12px 14px}
-textarea{min-height:150px;padding:12px;background:var(--lcd);font-size:14px}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--l1);outline-offset:2px}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 17px/1.5 var(--f);font-stretch:100%;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+
+/* cover */
+.cover{position:relative;background:var(--blue);color:#fff;overflow:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + 28px) 22px 22px;aspect-ratio:1/1;min-height:360px;max-height:100svh;
+  display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{margin:0;font-weight:900;font-stretch:125%;font-size:clamp(76px,25vw,190px);line-height:.8;letter-spacing:-.045em;text-transform:uppercase;
+  margin-left:-.05em;white-space:nowrap}
+.cover h1 span{display:block}
+.cover h1 span+span{margin-left:.32em}
+.spark{position:absolute;width:44%;max-width:300px;right:-6%;top:30%;color:var(--flame)}
+.spark .small{color:#fff}
+.sleeve{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:14px;line-height:1.35}
+.sleeve b{display:block;font-weight:800;font-size:22px;font-stretch:110%;letter-spacing:-.01em}
+.sleeve p{margin:0;text-align:right;color:#d9d8ff}
+
+/* body */
+.wrap{padding:0 20px calc(env(safe-area-inset-bottom,0px) + 120px)}
+.intro{padding:26px 0 8px;border-bottom:2px solid var(--ink)}
+.intro p{margin:0 0 14px;max-width:34em}
+.stat{display:flex;gap:28px;margin:6px 0 18px}
+.stat div{font-size:14px;color:var(--mute);line-height:1.25}
+.stat strong{display:block;color:var(--ink);font-weight:900;font-stretch:125%;font-size:40px;line-height:1;letter-spacing:-.03em}
+
+h2{font-weight:900;font-stretch:125%;font-size:28px;line-height:1.05;letter-spacing:-.02em;margin:44px 0 6px}
+.side{margin-top:30px}
+.side h2{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.side h2 small{font-size:14px;font-weight:500;font-stretch:100%;color:var(--mute);letter-spacing:0}
+.side>p{margin:2px 0 6px;color:var(--mute);font-size:15px}
+
+ol.tracks{list-style:none;margin:0;padding:0}
+.trk{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:4px 10px;width:100%;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--rule);padding:14px 2px;min-height:64px}
+.trk .n{font-weight:800;font-stretch:125%;font-size:22px;letter-spacing:-.02em;color:var(--mute);font-variant-numeric:tabular-nums}
+.trk .t{font-weight:700;font-size:17px;line-height:1.25}
+.trk .m{display:block;font-size:13.5px;color:var(--mute);font-weight:400;margin-top:2px}
+.trk.now{background:linear-gradient(90deg,rgba(255,91,34,.12),rgba(255,91,34,0) 70%)}
+.trk.now .n{color:var(--flame)}
+.trk.done .n{color:var(--blue)}
+.meter{display:flex;gap:3px;align-items:flex-end;height:20px}
+.meter i{display:block;width:5px;border-radius:1px;background:var(--rule)}
+.meter i:nth-child(1){height:8px}.meter i:nth-child(2){height:11px}.meter i:nth-child(3){height:14px}.meter i:nth-child(4){height:17px}.meter i:nth-child(5){height:20px}
+.meter i.on{background:var(--blue)}
+
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{border-bottom:1px solid var(--rule)}
+.pj{display:flex;gap:14px;align-items:center;padding:14px 2px;cursor:pointer}
+.pj input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;margin:0;display:grid;place-items:center;background:#fff}
+.pj input:checked{background:var(--blue);border-color:var(--blue)}
+.pj input:checked::after{content:"";width:8px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.pj b{display:block;font-weight:700}
+.pj span{font-size:14px;color:var(--mute)}
+.pj input:checked+span b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--blue)}
+
+.search{width:100%;margin:10px 0 4px;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:17px}
+.search::placeholder{color:#8a87a8}
+.hits li{padding:12px 2px}
+.hits b{font-weight:700}
+.hits span{display:block;font-size:14px;color:var(--mute)}
+
+.chat p{max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:700;font-size:16px}
+.btn.go{background:var(--flame);border-color:var(--flame);color:#1b0a03}
+.btn:active{transform:scale(.98)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.toast{min-height:1.5em;font-size:14px;color:var(--mute);margin:0}
+.fallback{width:100%;min-height:140px;margin-top:8px;padding:12px;border:1px solid var(--rule);border-radius:10px;font:13px/1.45 ui-monospace,Menlo,monospace;background:#fff}
+.fallback[hidden]{display:none}
+.foot{margin-top:48px;font-size:13px;color:var(--mute)}
+
+/* now playing */
+.np{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:5;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 12px 10px 10px;
+  background:var(--ink);color:#fff;border:0;border-radius:18px;text-align:left;box-shadow:0 10px 30px rgba(23,20,61,.35)}
+.np .art{width:44px;height:44px;border-radius:9px;background:var(--blue);display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:20px}
+.np small{display:block;font-size:12.5px;color:#b9b7dd}
+.np b{display:block;font-weight:700;font-size:15.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .play{width:38px;height:38px;border-radius:50%;background:var(--flame);display:grid;place-items:center}
+.np .play::before{content:"";margin-left:3px;border-left:12px solid #1b0a03;border-top:8px solid transparent;border-bottom:8px solid transparent}
+
+/* week sheet */
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:92svh;padding:0;border:0;border-radius:22px 22px 0 0;
+  background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.sheet::backdrop{background:rgba(23,20,61,.55)}
+dialog.sheet[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+.sh-top{background:var(--blue);color:#fff;padding:18px 20px 22px;position:relative}
+.grab{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.45);margin:0 auto 14px}
+.close{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1}
+.sh-top .wk{font-weight:900;font-stretch:125%;font-size:64px;line-height:.85;letter-spacing:-.04em;color:var(--flame)}
+.sh-top h3{margin:8px 0 6px;font-weight:800;font-stretch:112%;font-size:27px;line-height:1.08;letter-spacing:-.015em;padding-right:30px}
+.sh-top p{margin:0;font-size:14.5px;color:#d9d8ff}
+.sh-body{padding:6px 20px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.sh-body section{padding:16px 0;border-bottom:1px solid var(--rule)}
+.sh-body h4{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--blue)}
+.sh-body section p{margin:0}
+.gate{background:#fff;border-radius:14px;padding:16px!important;margin-top:16px;border:2px solid var(--ink)!important}
+.gate h4{color:var(--ink)}
+.levels{margin:20px 0 6px}
+.levels h4{margin:0 0 10px;font-size:15px;font-weight:800}
+.lv{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.lv button{min-height:56px;padding:6px 2px;border:0;border-radius:10px;background:#e4e2ef;font-size:11.5px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.lv button .meter{height:14px}
+.lv button .meter i{width:3px}
+.lv button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lv button[aria-pressed="true"] .meter i{background:rgba(255,255,255,.35)}
+.lv button[aria-pressed="true"] .meter i.on{background:#fff}
+.note{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+
+@media (min-width:900px){
+  body{display:grid;grid-template-columns:minmax(380px,44vw) 1fr}
+  .cover{position:sticky;top:0;height:100vh;max-height:none;aspect-ratio:auto}
+  .cover h1{font-size:clamp(90px,9.4vw,170px)}
+  .spark{width:52%;max-width:420px;top:auto;bottom:16%;right:10%}
+  .wrap{padding:24px 48px 140px;max-width:720px}
+  .np{left:auto;right:24px;width:380px}
+}
 </style>
 </head>
 <body>
-<main>
-<header class="hero"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="26.0,13.0 29.9,34.1 51.0,38.0 29.9,41.9 26.0,63.0 22.1,41.9 1.0,38.0 22.1,34.1" fill="#ff6a1a"/><polygon points="49.0,4.0 50.8,13.2 60.0,15.0 50.8,16.8 49.0,26.0 47.2,16.8 38.0,15.0 47.2,13.2" fill="#ffb52e"/></svg><div><h1>Deebos Spark</h1><p class="mut">Deebo Flame’s MPC Live 3 academy</p></div></header>
-<p>25 weeks from Dec 7, 2026 to May 30, 2027, built on <i>The MPC Bible 3</i> (Revision 7, firmware 3.10.x). June is your buffer. Each week also has a 15-minute daily musicianship thread to get you ready for TRCOA. Tap a pad to open that week.</p>
-<div class="bar" role="img" aria-label="Overall progress"><i id="fill"></i></div>
-<p class="mut" id="sum"></p>
-<div class="legend" id="legend"></div>
-<div class="grid" id="grid"></div>
-<div class="panel" id="detail" aria-live="polite"></div>
+<header class="cover">
+  <svg class="spark" viewBox="0 0 100 100" aria-hidden="true">
+    <path fill="currentColor" d="M42 8 C45 40 52 49 84 54 C52 59 45 68 42 100 C39 68 32 59 0 54 C32 49 39 40 42 8Z"/>
+    <path class="small" fill="currentColor" d="M82 0 C83.4 13 86 15.6 99 17 C86 18.4 83.4 21 82 34 C80.6 21 78 18.4 65 17 C78 15.6 80.6 13 82 0Z"/>
+  </svg>
+  <h1><span>Deebos</span><span>Spark</span></h1>
+  <div class="sleeve">
+    <div><b>Deebo Flame</b>MPC Live 3 course</div>
+    <p>25 weeks<br>Dec 2026 to May 2027</p>
+  </div>
+</header>
 
-<h2>Find it in the Bible</h2>
-<input type="search" id="q" placeholder="Try chop, velocity, firmware or time signature" aria-label="Search the chapter index">
-<ul class="pj" id="hits"></ul>
-<h2>Projects</h2>
-<ul class="pj" id="pj"></ul>
+<main class="wrap">
+  <section class="intro">
+    <p>Every week is a track. Open one to see the hands-on work, the musical idea behind it, a 15-minute musicianship drill and the check you pass to move on. Built on <i>The MPC Bible 3</i>, Revision 7, firmware 3.10.x. June is your buffer before TRCOA.</p>
+    <div class="stat">
+      <div><strong id="sCur">1</strong>this week</div>
+      <div><strong id="sDone">0</strong>weeks passed</div>
+      <div><strong id="sPj">0/8</strong>projects</div>
+    </div>
+  </section>
 
-<h2>Take it into a chat</h2>
-<p>Lessons happen in chat, where I can check your screen and your demonstrations. Copy a lesson prompt to start a week, or your progress record to restore your place in a new session.</p>
-<div class="row"><button class="btn" id="bPrompt">Lesson prompt for this week</button><button class="btn" id="bRec">Progress record</button><button class="btn" id="bCopy">Copy text</button></div>
-<textarea id="out" readonly aria-label="Text to copy into chat"></textarea>
-<p class="mut" id="msg"></p>
+  <div id="sides"></div>
+
+  <h2>Projects</h2>
+  <ul class="list" id="pj"></ul>
+
+  <h2>Find it in the book</h2>
+  <input class="search" type="search" id="q" placeholder="Try chop, swing, firmware or stems" aria-label="Search the chapter index" autocomplete="off">
+  <ul class="list hits" id="hits"></ul>
+
+  <section class="chat">
+    <h2>Pick up in a chat</h2>
+    <p>Lessons happen in chat, where I can check your screen and your demos. Your progress record puts a new chat on the right page.</p>
+    <div class="row">
+      <button class="btn go" id="bRec">Copy progress record</button>
+    </div>
+    <p class="toast" id="msg" role="status"></p>
+    <textarea class="fallback" id="out" readonly hidden aria-label="Text to copy"></textarea>
+  </section>
+
+  <p class="foot">Progress is saved on this device.</p>
 </main>
+
+<button class="np" id="np" aria-label="Open this week"></button>
+
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle"></dialog>
+
 <script>
 var N=["Not started","Introduced","Understood","Practiced","Demonstrated","Mastered"];
 var LV=["","Foundations","Core Production","Intermediate and Advanced","Specialist Workflows","Technical Independence"];
@@ -126,6 +226,7 @@ var W=[
 var P=[["The First Beat",3],["The First Instrumental",3],["The Sample-Based Production",16],["Original Sound Design",20],["Full Song Arrangement",23],["Recording and Vocal Production",21],["Complete Production",24],["Independent Producer Challenge",25]];
 var M=["Tap the beat of three songs and count the beats in a bar. Notice what is loud, quiet, high and low.","Learn the seven note names (A to G) and find every C on a keyboard layout; play the white keys up and down.","Clap quarter, eighth and sixteenth notes against a metronome and count them out loud.","Build the C major scale from the whole-step and half-step pattern, then build it starting on G.","Learn intervals from a second to an octave; play each one and name it.","Build the A natural minor scale and compare how major and minor sound and feel.","Stack thirds to build major, minor and diminished triads on each note of C major.","Add a seventh to each triad and read chord symbols like Cmaj7, Dm7 and G7.","Play triads in root position and both inversions and notice the smoother motion.","Learn the I, IV, V and vi chords in C major, then play I–V–vi–IV and ii–V–I.","Count 3/4 and 6/8 against 4/4 and name a song for each.","Map a song you love into intro, verse, hook and bridge and count the bars in each.","Learn low, mid and high frequency ranges and pick out kick, bass, vocal and hi-hat by ear.","Draw the signal path from source to speaker: microphone, preamp, converter, computer, monitors.","Learn threshold, ratio, attack and release and hear a compressor working on drums.","Learn reverb and delay and work out a delay time that fits your project tempo.","Find the key of a sample by ear and with a keyboard, then check it against your chops.","Write a four-bar pentatonic melody over a chord progression.","Compare major, minor and Dorian by ear and tell them apart on a short loop.","Write bass lines from chord roots, then add passing notes between them.","Ear training: name major and minor chords and intervals played by a friend or an app.","Learn dynamic and condenser microphones and where to place them; record your voice two ways.","Read a lead sheet and play its chords, then chart the chords of a song you like.","Install the free or trial versions of Pro Tools and Ableton that are currently offered, then record, cut and export one clip.","Self-check without notes: scales, intervals, triads, rhythm and signal flow."];
 var B=[["A01","First Steps","31–48","firmware (39); preferences (44); demo project (34)"],["A02","Transferring Content","49–71","expansions (57); standalone mode (63); free plugins (64)"],["A03","Core Terminology","72–110","sequence settings (85); previewing drum kits (104)"],["A04","Recording a Drum Break","111–142","MIDI (112); NOTE REPEAT (125); loading MIDI patterns (134)"],["A05","Adding Instrument Tracks","143–186",""],["B01","Building a Drum Kit","187–239","Pad Mixer (211); Q-LINKs (229)"],["B02","Drum Kit Editing 1","240–279","layering (252); amp envelope (271)"],["B03","Sequencing With Grid View","280–331","velocity (306); swing (314); humanise (320); shortcuts (325)"],["B04","Drum Kit Editing 2","332–370","simultaneous play (357); velocity modulation (368)"],["B05","Sampling Techniques","371–402",""],["B06","Sample Manipulation","403–467","envelope (421); delay (443); LFO (451)"],["B07","Crafting the Initial Theme","468–494","16 Levels (479)"],["B08","Simple Keygroup Instrument","495–519","keygroup (495); sample key (503)"],["B09","Audio Tracks","520–556","warp (535)"],["B10","Creative FX and Automation","557–593","vocal cuts (567); automation (583); panning (590)"],["B11","Song Building With the Arranger","594–680",""],["B12","Arrangement Techniques","681–742","plugin track (682); arpeggiator (685); filter automation (697)"],["B13","Mixing and Exporting","743–812","Track Mixer (744); EQ (755); vocal compression (773); submixes (780, 808)"],["C01","Working With Loops","813–876","loop tempo (825); warp vs time stretch (849)"],["C02","Chopping Techniques","877–918","slices (885); matching key (914); chopped melody (916)"],["C03","Hardware Synths and MIDI","919–978","using MIDI (919)"],["C04","Autosampling","979–1032","filter modulation (1003); sustain loops (1017); internal plugins (1027)"],["C05","Multisampling","1033–1089","vibrato Q-LINK (1059); round robins (1082)"],["C06","Oscillator Sound Design","1090–1163","mod matrix (1111); aux envelope (1140)"],["C07","Building Song Layers","1164–1187","scales vs modes (1169); plugin layer (1179)"],["C08","Drum Kits From Chops","1188–1229","region chopping breaks (1188); converting slices (1198)"],["C09","Advanced Drum Kit Design","1230–1293","velocity layers (1238, 1246); round robins (1251)"],["C10","Song Mode Workflow","1294–1365","Song Mode (1294); stems (1348)"],["D01","Clips Part 1","1366–1448","Clip Matrix (1371); launching (1399)"],["D02","Clips Part 2","1449–1539","legato mode (1505)"],["D03","MPC2 Project Migration","1540–1571",""],["D04","Time Signatures","1572–1589",""],["D05","Browser Previews","1590–1602",""],["E","FAQs","1603–1647","expansions (1630); storage (1635); manual firmware update (1639)"],["Appx A","Essential Shortcuts","1648–1651",""],["Appx B","Audio Connections","1652–1671","audio interfaces and USB mixers (1659); microphones (1667)"],["Appx C and D","Resources and Release History","1672–1681",""]];
+var SIDES=[["Side A","Foundations",1,3],["Side B","Core production",4,14],["Side C","Intermediate and advanced",15,23],["Side D","Specialist and final",24,25]];
 var base=new Date(2026,11,7);
 function dt(w,o){var d=new Date(base);d.setDate(d.getDate()+7*(w-1)+(o||0));return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}
 var S={m:{},p:{}};
@@ -134,38 +235,79 @@ function save(){try{localStorage.setItem("mpcAcademy",JSON.stringify(S))}catch(e
 function lv(w){return S.m[w]||0}
 var cur=Math.min(25,Math.max(1,Math.floor((new Date()-base)/6048e5)+1)),sel=cur;
 function $(i){return document.getElementById(i)}
+function pad(n){return n<10?"0"+n:""+n}
+function meter(l){var h='<span class="meter" aria-hidden="true">';for(var i=1;i<=5;i++)h+='<i'+(i<=l?' class="on"':'')+'></i>';return h+'</span>'}
+
 function draw(){
- var g="",tot=0,hi=0;
- W.forEach(function(x,i){var w=i+1,l=lv(w);tot+=l;if(l>=4)hi++;
-  g+='<button class="pad s'+l+(w==cur?' now':'')+(w==sel?' sel':'')+'" data-w="'+w+'" aria-label="Week '+w+', '+x[1]+', '+N[l]+'"><b>'+w+'</b><span>'+x[1]+'</span><em>'+dt(w)+'</em></button>'});
- $("grid").innerHTML=g;
- $("fill").style.width=(tot/125*100)+"%";
- $("sum").textContent=hi+" of 25 weeks at Demonstrated or higher. You’re in week "+cur+" by the calendar.";
- var x=W[sel-1],l=lv(sel),st="";
- N.forEach(function(n,k){st+='<button class="st s'+k+'" data-k="'+k+'" aria-pressed="'+(k==l)+'">'+n+'</button>'});
- $("detail").innerHTML='<h3>Week '+sel+': '+x[3]+'</h3><p class="mut">'+dt(sel)+' to '+dt(sel,6)+'. '+LV[x[0]]+'. Chapters '+x[1]+', pages '+x[2]+'.</p><dl><dt>Hands-on</dt><dd>'+x[4]+'</dd><dt>Musical focus</dt><dd>'+x[5]+'</dd><dt>Musicianship, 15 minutes a day</dt><dd>'+M[sel-1]+'</dd><dt>Mastery gate</dt><dd>'+x[6]+'</dd></dl><div class="sts" role="group" aria-label="Mastery level">'+st+'</div><p class="mut">Set Demonstrated and Mastered only after you’ve shown me the skill in chat.</p>';
- var p="";P.forEach(function(q,i){p+='<li><label><input type="checkbox" data-p="'+i+'"'+(S.p[i]?' checked':'')+'><span><b>Project '+(i+1)+': '+q[0]+'</b><br><span class="mut">Due in week '+q[1]+', by '+dt(q[1],6)+'</span></span></label></li>'});
- $("pj").innerHTML=p;
+  var h="",passed=0;
+  SIDES.forEach(function(sd){
+    h+='<section class="side"><h2>'+sd[0]+' <small>'+dt(sd[2])+' to '+dt(sd[3],6)+'</small></h2><p>'+sd[1]+'</p><ol class="tracks">';
+    for(var w=sd[2];w<=sd[3];w++){var x=W[w-1],l=lv(w);if(l>=4)passed++;
+      h+='<li><button class="trk'+(w==cur?' now':'')+(l>=4?' done':'')+'" data-w="'+w+'" aria-label="Week '+w+', '+x[3]+', '+N[l]+'">'+
+         '<span class="n">'+pad(w)+'</span><span class="t">'+x[3]+'<span class="m">'+x[1]+(x[2]!=="—"?", pages "+x[2]:"")+(w==cur?", this week":", "+dt(w))+'</span></span>'+meter(l)+'</button></li>'}
+    h+='</ol></section>'});
+  $("sides").innerHTML=h;
+  var pd=0,p="";
+  P.forEach(function(q,i){if(S.p[i])pd++;
+    p+='<li><label class="pj"><input type="checkbox" data-p="'+i+'"'+(S.p[i]?' checked':'')+'><span><b>'+q[0]+'</b>Due week '+q[1]+', '+dt(q[1],6)+'</span></label></li>'});
+  $("pj").innerHTML=p;
+  $("sCur").textContent=cur;$("sDone").textContent=passed;$("sPj").textContent=pd+"/8";
+  var x=W[cur-1];
+  $("np").innerHTML='<span class="art">'+pad(cur)+'</span><span><small>This week</small><b>'+x[3]+'</b></span><span class="play" aria-hidden="true"></span>';
 }
+
+function sheet(w){
+  sel=w;var x=W[w-1],l=lv(w),b="";
+  N.forEach(function(n,k){b+='<button data-k="'+k+'" aria-pressed="'+(k==l)+'">'+meter(k)+n+'</button>'});
+  $("sheet").innerHTML='<div class="sh-top"><div class="grab"></div><button class="close" id="shClose" aria-label="Close">×</button>'+
+    '<div class="wk">'+pad(w)+'</div><h3 id="shTitle">'+x[3]+'</h3><p>'+dt(w)+' to '+dt(w,6)+'. '+LV[x[0]]+'. Chapters '+x[1]+(x[2]!=="—"?", pages "+x[2]:"")+'.</p></div>'+
+    '<div class="sh-body">'+
+    '<section><h4>Hands-on</h4><p>'+x[4]+'</p></section>'+
+    '<section><h4>The musical idea</h4><p>'+x[5]+'</p></section>'+
+    '<section><h4>Musicianship, 15 minutes a day</h4><p>'+M[w-1]+'</p></section>'+
+    '<section class="gate"><h4>To pass this week</h4><p>'+x[6]+'</p></section>'+
+    '<div class="levels"><h4>Where you are</h4><div class="lv" role="group" aria-label="Mastery level">'+b+'</div>'+
+    '<p class="note">Mark Demonstrated or Mastered only after you’ve shown me the skill in chat.</p></div>'+
+    '<div class="row"><button class="btn go" id="bPrompt">Copy lesson prompt</button></div>'+
+    '<p class="toast" id="shMsg" role="status"></p><textarea class="fallback" id="shOut" readonly hidden aria-label="Text to copy"></textarea>'+
+    '</div>';
+  var d=$("sheet");if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","")}
+}
+function closeSheet(){var d=$("sheet");if(d.close)d.close();else d.removeAttribute("open")}
+
 function rec(){
- var t="DEEBO FLAME MPC ACADEMY PROGRESS RECORD\nHardware: MPC Live 3 | Reference: MPC Bible 3 Rev 7 (fw 3.10.x)\nCurrent week: "+cur+"\n",n=0;
- W.forEach(function(x,i){var l=lv(i+1);if(l){n++;t+="Week "+(i+1)+" "+x[1]+" (pp. "+x[2]+"): "+N[l]+"\n"}});
- if(!n)t+="All weeks: Not started\n";
- var d=[];P.forEach(function(q,i){if(S.p[i])d.push(i+1)});
- return t+"Projects done: "+(d.join(", ")||"none")+"\n"}
-function prompt_(){var x=W[sel-1];return "Let’s start week "+sel+" of my MPC Live 3 academy: "+x[3]+" (chapters "+x[1]+", pages "+x[2]+"). Teach it one step at a time, check my screen as we go, then give me the hands-on exercise, a knowledge check and a mastery check.\n\n"+rec()}
-$("grid").onclick=function(e){var b=e.target.closest(".pad");if(b){sel=+b.dataset.w;draw();$("detail").scrollIntoView({block:"nearest"})}};
-$("detail").onclick=function(e){var b=e.target.closest(".st");if(b){S.m[sel]=+b.dataset.k;save();draw()}};
+  var t="DEEBO FLAME MPC ACADEMY PROGRESS RECORD\nHardware: MPC Live 3 | Reference: MPC Bible 3 Rev 7 (fw 3.10.x)\nCurrent week: "+cur+"\n",n=0;
+  W.forEach(function(x,i){var l=lv(i+1);if(l){n++;t+="Week "+(i+1)+" "+x[1]+" (pp. "+x[2]+"): "+N[l]+"\n"}});
+  if(!n)t+="All weeks: Not started\n";
+  var d=[];P.forEach(function(q,i){if(S.p[i])d.push(i+1)});
+  return t+"Projects done: "+(d.join(", ")||"none")+"\n"}
+function lesson(w){var x=W[w-1];return "Let’s start week "+w+" of my MPC Live 3 academy: "+x[3]+" (chapters "+x[1]+", pages "+x[2]+"). Teach it one step at a time, check my screen as we go, then give me the hands-on exercise, a knowledge check and a mastery check.\n\n"+rec()}
+function copy(text,msg,out){
+  function fail(){out.hidden=false;out.value=text;out.focus();out.select();msg.textContent="Couldn’t copy automatically. The text is selected below, so copy it from there."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){out.hidden=true;msg.textContent="Copied. Paste it into a new chat."},fail)}else fail()}
+
+$("sides").onclick=function(e){var b=e.target.closest(".trk");if(b)sheet(+b.dataset.w)};
+$("np").onclick=function(){sheet(cur)};
+$("sheet").onclick=function(e){
+  if(e.target===this){closeSheet();return}
+  if(e.target.closest("#shClose")){closeSheet();return}
+  var k=e.target.closest(".lv button");
+  if(k){S.m[sel]=+k.dataset.k;save();draw();
+    this.querySelectorAll(".lv button").forEach(function(b){var on=+b.dataset.k===S.m[sel];b.setAttribute("aria-pressed",on)});return}
+  if(e.target.closest("#bPrompt"))copy(lesson(sel),$("shMsg"),$("shOut"));
+};
 $("pj").onchange=function(e){var i=e.target.dataset.p;if(i!==undefined){S.p[i]=e.target.checked;save();draw()}};
-$("bPrompt").onclick=function(){$("out").value=prompt_();$("msg").textContent=""};
-$("bRec").onclick=function(){$("out").value=rec();$("msg").textContent=""};
-$("bCopy").onclick=function(){var o=$("out");if(!o.value)o.value=prompt_();o.select();
- try{navigator.clipboard.writeText(o.value).then(function(){$("msg").textContent="Copied."},function(){$("msg").textContent="Select the text and copy it."})}
- catch(e){try{document.execCommand("copy");$("msg").textContent="Copied."}catch(f){$("msg").textContent="Select the text and copy it."}}};
-var lg="";N.forEach(function(n,k){lg+='<span><i class="s'+k+'"></i>'+n+'</span>'});$("legend").innerHTML=lg;
-$("q").oninput=function(){var q=this.value.trim().toLowerCase(),h="";if(q){B.forEach(function(x){if((x[0]+" "+x[1]+" "+x[3]).toLowerCase().indexOf(q)>-1)h+='<li><b>'+x[0]+' '+x[1]+'</b>, pages '+x[2]+(x[3]?'<br><span class="mut">'+x[3]+'</span>':'')+'</li>'});if(!h)h='<li class="mut">No match in the chapter index. Ask me in chat and I’ll search the full text.</li>'}$("hits").innerHTML=h};
+$("bRec").onclick=function(){copy(rec(),$("msg"),$("out"))};
+$("q").oninput=function(){var q=this.value.trim().toLowerCase(),h="";
+  if(q){B.forEach(function(x){if((x[0]+" "+x[1]+" "+x[3]).toLowerCase().indexOf(q)>-1)h+='<li><b>'+x[0]+' '+x[1]+'</b>, pages '+x[2]+(x[3]?'<span>'+x[3]+'</span>':'')+'</li>'});
+    if(!h)h='<li><span>Nothing in the chapter index for that. Ask me in chat and I’ll search the full book.</span></li>'}
+  $("hits").innerHTML=h};
 draw();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  var hadCtrl=!!navigator.serviceWorker.controller,reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtrl&&!reloaded){reloaded=true;location.reload()}});
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 </body>
 </html>
