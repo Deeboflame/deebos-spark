@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deebos Spark</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deebos Spark">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#17181b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#e8e9eb;--ink:#17181b;--mut:#565a62;--panel:#f6f6f7;--line:#c9cbd0;--s0:#d3d5d9;--t0:#2a2c30;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1c1f;--ink:#ececee;--mut:#a2a6ae;--panel:#25272b;--line:#3a3d43;--s0:#34373d;--t0:#d5d7db}}
+:root[data-theme="dark"]{--bg:#1b1c1f;--ink:#ececee;--mut:#a2a6ae;--panel:#25272b;--line:#3a3d43;--s0:#34373d;--t0:#d5d7db}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,.pad b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(34px,8vw,52px);line-height:1;margin:0 0 10px}
+h2{font-size:26px;margin:36px 0 10px}
+p{margin:0 0 10px}.mut{color:var(--mut)}
+.bar{height:8px;background:var(--s0);border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:#25793f;width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:14px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pad{appearance:none;border:0;border-radius:8px;aspect-ratio:1;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font:inherit;min-width:0}
+.pad b{font-size:clamp(24px,6.5vw,34px);line-height:1}
+.pad span{font-size:clamp(10px,2.6vw,12px);line-height:1.1;font-weight:600}
+.pad em{font-style:normal;font-size:clamp(9px,2.3vw,11px);opacity:.85}
+.pad.now{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.pad.sel{outline:3px solid #3b6fd8;outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #3b6fd8;outline-offset:2px}
+.s0{background:var(--s0);color:var(--t0)}.s1{background:#3b6fd8;color:#fff}.s2{background:#177a76;color:#fff}
+.s3{background:#d99a00;color:#1c1400}.s4{background:#c2410c;color:#fff}.s5{background:#25793f;color:#fff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.panel h3{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 4px}
+dl{margin:12px 0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0}
+.sts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.st{appearance:none;border:2px solid transparent;border-radius:6px;padding:6px 10px;font:600 14px system-ui,sans-serif;cursor:pointer;opacity:.6}
+.st[aria-pressed="true"]{opacity:1;border-color:var(--ink)}
+.btn{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;padding:8px 12px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ul.pj{list-style:none;padding:0;margin:0}
+ul.pj li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.pj label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.pj input{width:20px;height:20px;margin-top:2px;flex:none}
+input[type=search]{width:100%;padding:12px;font:16px system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+textarea{width:100%;min-height:150px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;font:14px/1.4 system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>Deebos Spark</h1>
+<p class="mut">Deebo Flame’s MPC Live 3 academy</p>
+<p>25 weeks from Dec 7, 2026 to May 30, 2027, built on <i>The MPC Bible 3</i> (Revision 7, firmware 3.10.x). June is your buffer. Each week also has a 15-minute daily musicianship thread to get you ready for TRCOA. Tap a pad to open that week.</p>
+<div class="bar" role="img" aria-label="Overall progress"><i id="fill"></i></div>
+<p class="mut" id="sum"></p>
+<div class="legend" id="legend"></div>
+<div class="grid" id="grid"></div>
+<div class="panel" id="detail" aria-live="polite"></div>
+
+<h2>Find it in the Bible</h2>
+<input type="search" id="q" placeholder="Try chop, velocity, firmware or time signature" aria-label="Search the chapter index">
+<ul class="pj" id="hits"></ul>
+<h2>Projects</h2>
+<ul class="pj" id="pj"></ul>
+
+<h2>Take it into a chat</h2>
+<p>Lessons happen in chat, where I can check your screen and your demonstrations. Copy a lesson prompt to start a week, or your progress record to restore your place in a new session.</p>
+<div class="row"><button class="btn" id="bPrompt">Lesson prompt for this week</button><button class="btn" id="bRec">Progress record</button><button class="btn" id="bCopy">Copy text</button></div>
+<textarea id="out" readonly aria-label="Text to copy into chat"></textarea>
+<p class="mut" id="msg"></p>
+</main>
+<script>
+var N=["Not started","Introduced","Understood","Practiced","Demonstrated","Mastered"];
+var LV=["","Foundations","Core Production","Intermediate and Advanced","Specialist Workflows","Technical Independence"];
+var W=[
+[1,"A01–02","31–71","Hook up, update, organise","Boot up, load the demo project, find your firmware version, apply the book’s recommended preferences and move one sample folder onto your MPC disk.","A stable, organised setup protects every session after this one.","Tell me your firmware version, where you found it, and two preference changes you made and why."],
+[1,"A03","72–110","Projects, sequences, tracks","Start a blank project, name and save it, set tempo and time signature, load a drum kit to a track and audition three kits.","Kit and tempo are your first creative decisions and set the feel before a note is played.","Explain project, sequence, track and kit, and what lives inside each, without looking."],
+[1,"A04–05","111–186","First Beat and First Instrumental","Record a hi-hat pattern with NOTE REPEAT, add kick and snare, then build bass, piano chords and a melody on their own tracks.","Groove first: the bass locks to the kick, the chords sit above, the melody has room to breathe.","Produce an 8-bar, four-track loop from a blank project and say what job each track does. (Projects 1 and 2)"],
+[2,"B01","187–239","Build a drum kit","Load your own samples, assign them to pads, colour the pads, balance the kit in the Pad Mixer and map one Q-LINK to something you’ll tweak live.","A kit is a palette: pick sounds that agree in tone and weight before you play.","Build a 16-pad kit for one genre and justify every pad."],
+[2,"B02","240–279","Layer and shape","Layer two kicks, edit layer start points, tune a pad, set hi-hat muting and shape a snare with the amp envelope.","Layering and tuning make a folder of samples behave like one instrument.","Layer a kick, shape its envelope and explain what each layer contributes."],
+[2,"B03","280–331","Grid View, swing and feel","Edit events in Grid View, vary velocities, apply swing, then add humanise.","Straight timing feels rigid; swing pushes the off-beats late for a looser, bouncier groove.","Program one 2-bar pattern straight, swung and humanised, and describe how each feels."],
+[2,"B04","332–370","Drum FX and variation","Add insert FX to pads, build an FX rack, then try randomisation and velocity modulation on a hi-hat.","Processing glues a kit together; modulation stops repeated hits sounding copy-pasted.","Make a hi-hat that never plays the same hit twice and explain how."],
+[2,"B05","371–402","Sampling","Set a clean input level, record a sample from an external source and send it to a pad.","A clean level is the foundation of every sampled record: too hot distorts, too quiet is noisy.","Record a clean sample and explain your level settings."],
+[2,"B06","403–467","Shape raw samples","Top and tail a sample, shape it with the envelope, tune it, add FX and use the LFO to build a melodic pad.","Trimming, envelopes and pitch turn raw audio into something you can play.","Turn one raw sample into a melodic pad and play a short phrase. (Project 3 begins)"],
+[2,"B07–08","468–519","Themes and keygroups","Lay down a theme with 16 Levels, edit in LIST EDIT, add probability, then build a keygroup instrument and record a bass line.","A good theme is a few notes with smart variation; a keygroup stretches one sample across the keyboard.","Build a keygroup from one sample, set its key correctly and record a bass line with it."],
+[2,"B09–10","520–593","Audio tracks, FX, automation","Edit an audio region, warp it, add a send FX and return track, then automate one parameter.","Automation adds movement; effects make transitions feel intentional.","Automate one effect across 8 bars and say why."],
+[2,"B11","594–680","The Arranger","Duplicate a loop into a song framework, mute tracks to shape sections and set locate points.","Subtractive arrangement: start full, then take parts away to shape verse, hook and bridge.","Arrange a two-minute structure from one loop. (Project 5 begins)"],
+[2,"B12","681–742","Arrangement techniques","Add a plugin track, use the arpeggiator, build a riser and write an ending.","Risers, fills and endings tell the listener what’s coming next.","Add a riser and a drum fill into the hook and explain the tension and release."],
+[2,"B13","743–812","Mixing and exporting","Balance with the Track Mixer, EQ drums and bass, compress, build a submix and export a mixdown.","Mixing is carving space: each part gets its own place in level, frequency and stereo width.","Export a stereo mixdown and defend three mix decisions. (Project 7 checkpoint)"],
+[3,"C01","813–876","Working with loops","Make a drum loop from a break, set its tempo, trigger it from a sequence and compare warp with time stretch.","Matching loop tempo to your project is what makes a sample groove with your drums.","Fit a break to your tempo two ways and compare the results."],
+[3,"C02","877–918","Chopping","Chop a melodic loop by region and by threshold, convert the slices and play a chopped melody.","Chopping turns someone else’s phrase into your own melody.","Flip a loop into a new in-key melody using at least four chops. (Project 3 due)"],
+[3,"C03","919–978","Hardware synths and MIDI","Connect a synth by MIDI and audio and record it. No synth? We swap in the MIDI controller workshop (p. 957) and plugin tracks.","MIDI carries notes, not sound; keeping that straight prevents most routing problems.","Draw your MIDI and audio signal path and explain it."],
+[3,"C04","979–1032","Autosampling","Autosample an instrument, edit its envelope and filter and loop its sustain.","Autosampling captures an instrument at many pitches so it plays naturally across the keyboard.","Build and save a playable instrument from autosampled notes."],
+[3,"C05","1033–1089","Multisampling","Record a non-MIDI instrument, build a keygroup, add vibrato on a Q-LINK and add round robins.","Round robins stop repeated notes sounding machine-gunned.","Build a multisampled instrument with at least one Q-LINK control."],
+[3,"C06","1090–1163","Oscillator sound design","Build a custom oscillator synth, route the mod matrix, add LFOs and envelopes and try layer crossfade.","Envelopes shape change over time; LFOs add repeating movement.","Design and save one original lead and one original bass. (Project 4)"],
+[3,"C07–08","1164–1229","Vocals and kits from chops","Add a vocal, fix pitch with the vocal tuner, add bass and a plugin layer, then chop a break into a kit.","The vocal leads and everything else supports it; scales and modes decide which notes fit.","Layer a vocal over your instrumental and explain your key and mode choice. (Project 6)"],
+[3,"C09","1230–1293","Advanced drum design","Splice samples on audio tracks, add velocity layers and round robins and build a snare flam.","Velocity layers make drums respond the way a real kit does.","Build a snare with three velocity layers and play it expressively."],
+[3,"C10","1294–1365","Song Mode","Build separate sequences, arrange them in Song Mode, convert to a linear arrangement and explode tracks to stems.","Section order and length tell the story of a song.","Arrange and export a full song with stems. (Project 5 due)"],
+[4,"D, E","1366–1681","Specialist workflows and troubleshooting","With Clip Matrix: record and launch a clip performance. Otherwise: time signatures, browser previews and the Section E FAQs. Then fix a deliberately broken project.","Knowing when a workflow helps matters as much as knowing how it works.","Diagnose three problems using only Section E and the appendices. (Project 7 due)"],
+[5,"Final","—","Independent Producer Challenge","Create, record, arrange, mix and export an original record with no step-by-step help.","Independence means choosing the tool and being able to say why.","Deliver the finished record plus a one-page note on your decisions. (Project 8)"]
+];
+var P=[["The First Beat",3],["The First Instrumental",3],["The Sample-Based Production",16],["Original Sound Design",20],["Full Song Arrangement",23],["Recording and Vocal Production",21],["Complete Production",24],["Independent Producer Challenge",25]];
+var M=["Tap the beat of three songs and count the beats in a bar. Notice what is loud, quiet, high and low.","Learn the seven note names (A to G) and find every C on a keyboard layout; play the white keys up and down.","Clap quarter, eighth and sixteenth notes against a metronome and count them out loud.","Build the C major scale from the whole-step and half-step pattern, then build it starting on G.","Learn intervals from a second to an octave; play each one and name it.","Build the A natural minor scale and compare how major and minor sound and feel.","Stack thirds to build major, minor and diminished triads on each note of C major.","Add a seventh to each triad and read chord symbols like Cmaj7, Dm7 and G7.","Play triads in root position and both inversions and notice the smoother motion.","Learn the I, IV, V and vi chords in C major, then play I–V–vi–IV and ii–V–I.","Count 3/4 and 6/8 against 4/4 and name a song for each.","Map a song you love into intro, verse, hook and bridge and count the bars in each.","Learn low, mid and high frequency ranges and pick out kick, bass, vocal and hi-hat by ear.","Draw the signal path from source to speaker: microphone, preamp, converter, computer, monitors.","Learn threshold, ratio, attack and release and hear a compressor working on drums.","Learn reverb and delay and work out a delay time that fits your project tempo.","Find the key of a sample by ear and with a keyboard, then check it against your chops.","Write a four-bar pentatonic melody over a chord progression.","Compare major, minor and Dorian by ear and tell them apart on a short loop.","Write bass lines from chord roots, then add passing notes between them.","Ear training: name major and minor chords and intervals played by a friend or an app.","Learn dynamic and condenser microphones and where to place them; record your voice two ways.","Read a lead sheet and play its chords, then chart the chords of a song you like.","Install the free or trial versions of Pro Tools and Ableton that are currently offered, then record, cut and export one clip.","Self-check without notes: scales, intervals, triads, rhythm and signal flow."];
+var B=[["A01","First Steps","31–48","firmware (39); preferences (44); demo project (34)"],["A02","Transferring Content","49–71","expansions (57); standalone mode (63); free plugins (64)"],["A03","Core Terminology","72–110","sequence settings (85); previewing drum kits (104)"],["A04","Recording a Drum Break","111–142","MIDI (112); NOTE REPEAT (125); loading MIDI patterns (134)"],["A05","Adding Instrument Tracks","143–186",""],["B01","Building a Drum Kit","187–239","Pad Mixer (211); Q-LINKs (229)"],["B02","Drum Kit Editing 1","240–279","layering (252); amp envelope (271)"],["B03","Sequencing With Grid View","280–331","velocity (306); swing (314); humanise (320); shortcuts (325)"],["B04","Drum Kit Editing 2","332–370","simultaneous play (357); velocity modulation (368)"],["B05","Sampling Techniques","371–402",""],["B06","Sample Manipulation","403–467","envelope (421); delay (443); LFO (451)"],["B07","Crafting the Initial Theme","468–494","16 Levels (479)"],["B08","Simple Keygroup Instrument","495–519","keygroup (495); sample key (503)"],["B09","Audio Tracks","520–556","warp (535)"],["B10","Creative FX and Automation","557–593","vocal cuts (567); automation (583); panning (590)"],["B11","Song Building With the Arranger","594–680",""],["B12","Arrangement Techniques","681–742","plugin track (682); arpeggiator (685); filter automation (697)"],["B13","Mixing and Exporting","743–812","Track Mixer (744); EQ (755); vocal compression (773); submixes (780, 808)"],["C01","Working With Loops","813–876","loop tempo (825); warp vs time stretch (849)"],["C02","Chopping Techniques","877–918","slices (885); matching key (914); chopped melody (916)"],["C03","Hardware Synths and MIDI","919–978","using MIDI (919)"],["C04","Autosampling","979–1032","filter modulation (1003); sustain loops (1017); internal plugins (1027)"],["C05","Multisampling","1033–1089","vibrato Q-LINK (1059); round robins (1082)"],["C06","Oscillator Sound Design","1090–1163","mod matrix (1111); aux envelope (1140)"],["C07","Building Song Layers","1164–1187","scales vs modes (1169); plugin layer (1179)"],["C08","Drum Kits From Chops","1188–1229","region chopping breaks (1188); converting slices (1198)"],["C09","Advanced Drum Kit Design","1230–1293","velocity layers (1238, 1246); round robins (1251)"],["C10","Song Mode Workflow","1294–1365","Song Mode (1294); stems (1348)"],["D01","Clips Part 1","1366–1448","Clip Matrix (1371); launching (1399)"],["D02","Clips Part 2","1449–1539","legato mode (1505)"],["D03","MPC2 Project Migration","1540–1571",""],["D04","Time Signatures","1572–1589",""],["D05","Browser Previews","1590–1602",""],["E","FAQs","1603–1647","expansions (1630); storage (1635); manual firmware update (1639)"],["Appx A","Essential Shortcuts","1648–1651",""],["Appx B","Audio Connections","1652–1671","audio interfaces and USB mixers (1659); microphones (1667)"],["Appx C and D","Resources and Release History","1672–1681",""]];
+var base=new Date(2026,11,7);
+function dt(w,o){var d=new Date(base);d.setDate(d.getDate()+7*(w-1)+(o||0));return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}
+var S={m:{},p:{}};
+try{var r=JSON.parse(localStorage.getItem("mpcAcademy"));if(r&&r.m&&r.p)S=r}catch(e){}
+function save(){try{localStorage.setItem("mpcAcademy",JSON.stringify(S))}catch(e){}}
+function lv(w){return S.m[w]||0}
+var cur=Math.min(25,Math.max(1,Math.floor((new Date()-base)/6048e5)+1)),sel=cur;
+function $(i){return document.getElementById(i)}
+function draw(){
+ var g="",tot=0,hi=0;
+ W.forEach(function(x,i){var w=i+1,l=lv(w);tot+=l;if(l>=4)hi++;
+  g+='<button class="pad s'+l+(w==cur?' now':'')+(w==sel?' sel':'')+'" data-w="'+w+'" aria-label="Week '+w+', '+x[1]+', '+N[l]+'"><b>'+w+'</b><span>'+x[1]+'</span><em>'+dt(w)+'</em></button>'});
+ $("grid").innerHTML=g;
+ $("fill").style.width=(tot/125*100)+"%";
+ $("sum").textContent=hi+" of 25 weeks at Demonstrated or higher. You’re in week "+cur+" by the calendar.";
+ var x=W[sel-1],l=lv(sel),st="";
+ N.forEach(function(n,k){st+='<button class="st s'+k+'" data-k="'+k+'" aria-pressed="'+(k==l)+'">'+n+'</button>'});
+ $("detail").innerHTML='<h3>Week '+sel+': '+x[3]+'</h3><p class="mut">'+dt(sel)+' to '+dt(sel,6)+'. '+LV[x[0]]+'. Chapters '+x[1]+', pages '+x[2]+'.</p><dl><dt>Hands-on</dt><dd>'+x[4]+'</dd><dt>Musical focus</dt><dd>'+x[5]+'</dd><dt>Musicianship, 15 minutes a day</dt><dd>'+M[sel-1]+'</dd><dt>Mastery gate</dt><dd>'+x[6]+'</dd></dl><div class="sts" role="group" aria-label="Mastery level">'+st+'</div><p class="mut">Set Demonstrated and Mastered only after you’ve shown me the skill in chat.</p>';
+ var p="";P.forEach(function(q,i){p+='<li><label><input type="checkbox" data-p="'+i+'"'+(S.p[i]?' checked':'')+'><span><b>Project '+(i+1)+': '+q[0]+'</b><br><span class="mut">Due in week '+q[1]+', by '+dt(q[1],6)+'</span></span></label></li>'});
+ $("pj").innerHTML=p;
+}
+function rec(){
+ var t="DEEBO FLAME MPC ACADEMY PROGRESS RECORD\nHardware: MPC Live 3 | Reference: MPC Bible 3 Rev 7 (fw 3.10.x)\nCurrent week: "+cur+"\n",n=0;
+ W.forEach(function(x,i){var l=lv(i+1);if(l){n++;t+="Week "+(i+1)+" "+x[1]+" (pp. "+x[2]+"): "+N[l]+"\n"}});
+ if(!n)t+="All weeks: Not started\n";
+ var d=[];P.forEach(function(q,i){if(S.p[i])d.push(i+1)});
+ return t+"Projects done: "+(d.join(", ")||"none")+"\n"}
+function prompt_(){var x=W[sel-1];return "Let’s start week "+sel+" of my MPC Live 3 academy: "+x[3]+" (chapters "+x[1]+", pages "+x[2]+"). Teach it one step at a time, check my screen as we go, then give me the hands-on exercise, a knowledge check and a mastery check.\n\n"+rec()}
+$("grid").onclick=function(e){var b=e.target.closest(".pad");if(b){sel=+b.dataset.w;draw();$("detail").scrollIntoView({block:"nearest"})}};
+$("detail").onclick=function(e){var b=e.target.closest(".st");if(b){S.m[sel]=+b.dataset.k;save();draw()}};
+$("pj").onchange=function(e){var i=e.target.dataset.p;if(i!==undefined){S.p[i]=e.target.checked;save();draw()}};
+$("bPrompt").onclick=function(){$("out").value=prompt_();$("msg").textContent=""};
+$("bRec").onclick=function(){$("out").value=rec();$("msg").textContent=""};
+$("bCopy").onclick=function(){var o=$("out");if(!o.value)o.value=prompt_();o.select();
+ try{navigator.clipboard.writeText(o.value).then(function(){$("msg").textContent="Copied."},function(){$("msg").textContent="Select the text and copy it."})}
+ catch(e){try{document.execCommand("copy");$("msg").textContent="Copied."}catch(f){$("msg").textContent="Select the text and copy it."}}};
+var lg="";N.forEach(function(n,k){lg+='<span><i class="s'+k+'"></i>'+n+'</span>'});$("legend").innerHTML=lg;
+$("q").oninput=function(){var q=this.value.trim().toLowerCase(),h="";if(q){B.forEach(function(x){if((x[0]+" "+x[1]+" "+x[3]).toLowerCase().indexOf(q)>-1)h+='<li><b>'+x[0]+' '+x[1]+'</b>, pages '+x[2]+(x[3]?'<br><span class="mut">'+x[3]+'</span>':'')+'</li>'});if(!h)h='<li class="mut">No match in the chapter index. Ask me in chat and I’ll search the full text.</li>'}$("hits").innerHTML=h};
+draw();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
